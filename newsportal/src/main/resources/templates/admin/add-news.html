@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add News</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .card {
+            border-radius: 12px;
+        }
+        .preview-img {
+            border-radius: 8px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5 mb-5">
+
+    <div class="card shadow p-4">
+
+        <h3 class="mb-4 text-center fw-bold">📰 Add / Edit News</h3>
+
+        <form th:action="@{/admin/save}"
+              th:object="${news}"
+              method="post"
+              enctype="multipart/form-data">
+
+            <!-- Hidden ID (for Edit) -->
+            <input type="hidden" th:field="*{id}" />
+
+            <!-- ================= TITLE ================= -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Title</label>
+                <input type="text"
+                       class="form-control"
+                       th:field="*{title}"
+                       placeholder="Enter news title"
+                       required>
+            </div>
+
+            <!-- ================= CONTENT ================= -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Content</label>
+                <textarea class="form-control"
+                          th:field="*{content}"
+                          rows="5"
+                          placeholder="Enter news content"
+                          required></textarea>
+            </div>
+
+            <!-- ================= AUTHOR ================= -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Author</label>
+                <input type="text"
+                       class="form-control"
+                       th:field="*{author}"
+                       placeholder="Enter author name">
+            </div>
+
+            <!-- ================= CATEGORY ================= -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Category</label>
+                <select th:field="*{category}" class="form-select">
+                    <option value="">Select Category</option>
+                    <option value="Politics">Crime</option>
+                    <option value="Sports">L&O</option>
+                    <option value="Cinema">Cybercrime</option>
+                    <option value="Tech">Others</option>
+                </select>
+            </div>
+
+			
+			
+			<div class="form-check mb-3">
+			    <input class="form-check-input"
+			           type="checkbox"
+			           th:field="*{flash}"
+			           id="flashCheck">
+
+			    <label class="form-check-label" for="flashCheck">
+			        Mark as Flash News
+			    </label>
+			</div>
+			
+			
+            <!-- ================= IMAGE UPLOAD ================= -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Upload Image</label>
+                <input type="file"
+                       class="form-control"
+                       name="imageFile"
+                       accept="image/*">
+                <small class="text-muted">Only image files allowed</small>
+            </div>
+
+            <!-- ================= EXISTING IMAGE (Edit Mode) ================= -->
+            <div class="mb-3"
+                 th:if="${news.imageUrl != null and !#strings.isEmpty(news.imageUrl)}">
+
+                <label class="form-label fw-semibold">Current Image:</label>
+                <div>
+                    <img th:src="@{${news.imageUrl}}"
+                         class="img-fluid preview-img"
+                         width="250">
+                </div>
+            </div>
+
+            <!-- ================= BUTTONS ================= -->
+            <div class="d-flex justify-content-between mt-4">
+
+                <a th:href="@{/admin/dashboard}"
+                   class="btn btn-outline-secondary">
+                   ⬅ Back
+                </a>
+
+                <button type="submit"
+                        class="btn btn-success">
+                    💾 Save News
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

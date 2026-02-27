@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Police NewsPortal | Premium</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.7);
+            --accent: #0066ff;
+            --dark: #050a14;
+            --card-shadow: 0 10px 30px -10px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f0f2f5;
+            color: var(--dark);
+        }
+
+        /* ===== TRANSPARENT STICKY NAV ===== */
+        .navbar {
+            background: var(--glass) !important;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding: 18px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            font-size: 1.6rem;
+            letter-spacing: -1px;
+            color: var(--dark) !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #555 !important;
+            padding: 8px 15px !important;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent) !important;
+            background: rgba(0,102,255,0.05);
+            border-radius: 8px;
+        }
+
+        /* ===== NEON FLASH BAR ===== */
+        .flash-bar {
+            background: var(--dark);
+            padding: 12px 0;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .live-tag {
+            background: #ff0040;
+            color: #fff;
+            padding: 2px 12px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(255,0,64,0.5);
+        }
+
+        /* ===== MINIMAL HERO ===== */
+        .hero {
+            padding: 100px 0 60px;
+            background: linear-gradient(180deg, #ffffff 0%, #f0f2f5 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-weight: 900;
+            font-size: 4rem;
+            background: linear-gradient(to right, #050a14, #0066ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        /* ===== PREMIUM CARDS ===== */
+        .news-card {
+            border: none;
+            border-radius: 24px;
+            background: #fff;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--card-shadow);
+        }
+
+        .news-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -15px rgba(0,0,0,0.2);
+        }
+
+        .img-wrapper {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .news-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .float-badge {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 4px 15px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0,102,255,0.3);
+        }
+
+        .card-body {
+            padding: 1.8rem;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+
+        .card-text {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #fff;
+            padding: 50px 0;
+            border-top: 1px solid #ddd;
+            margin-top: 100px;
+            text-align: center;
+        }
+
+        .btn-admin {
+            background: var(--dark);
+            color: white;
+            border-radius: 12px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-admin:hover {
+            background: var(--accent);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="/"> POLICE NEWS<span style="color:var(--accent)">PORTAL.</span></a>
+        <div class="collapse navbar-collapse justify-content-center">
+            <div class="navbar-nav">
+                <a class="nav-link" th:href="@{/}">Discover</a>
+                <a class="nav-link" th:href="@{/?category=Politics}">Crime</a>
+                <a class="nav-link" th:href="@{/?category=Sports}">L&O</a>
+                <a class="nav-link" th:href="@{/?category=Cinema}">Cybercrime</a>
+                <a class="nav-link" th:href="@{/?category=Tech}">Others</a>
+            </div>
+        </div>
+        <a href="/login" class="btn btn-admin">Admin Portal</a>
+    </div>
+</nav>
+
+<div th:if="${not #lists.isEmpty(flashNews)}" class="flash-bar">
+    <div class="container d-flex align-items-center">
+        <span class="live-tag me-3"><i class="bi bi-broadcast"></i> Live</span>
+        <marquee class="text-white fw-light" scrollamount="6">
+            <span th:each="f : ${flashNews}" th:text="${f.title + ' • '}" class="mx-4"></span>
+        </marquee>
+    </div>
+</div>
+
+<header class="hero">
+    <div class="container">
+        <h1>Global Stories.<br>Pure Reality.</h1>
+        <p class="lead text-muted">The most trusted source for independent journalism.</p>
+    </div>
+</header>
+
+<main class="container mb-5">
+    <div class="row g-4">
+        <div class="col-lg-4 col-md-6" th:each="news : ${newsList}">
+            <div class="card news-card">
+                <a th:href="@{/news/{id}(id=${news.id})}" class="text-decoration-none">
+                    <div class="img-wrapper">
+                        <img th:src="@{${news.imageUrl}}" alt="news">
+                        <span class="float-badge" th:text="${news.category}">Category</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${news.title}">Headline Title</h5>
+                        <p class="card-text" th:text="${#strings.abbreviate(news.content, 90)}"></p>
+                        <hr class="opacity-10">
+                        <span class="text-primary small fw-bold">Read Full Article <i class="bi bi-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p class="fw-bold mb-1"> POLICE NEWS PORTAL</p>
+    <p class="text-muted small">&copy; 2026. Designed for Excellence.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
